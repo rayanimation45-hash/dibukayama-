@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amplop untuk mama</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(to bottom, #ff9ecf, #8a2be2);
+    font-family:Arial;
+    overflow:hidden;
+}
+
+/* ⭐ BINTANG */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: naik linear infinite, kedip 2s infinite;
+}
+
+@keyframes naik{
+    from{ transform:translateY(100vh); }
+    to{ transform:translateY(-10vh); }
+}
+
+@keyframes kedip{
+    0%,100%{ opacity:0.2; }
+    50%{ opacity:1; }
+}
+
+/* AMPLOP */
+.envelope{
+    width:420px;
+    height:280px;
+    position:relative;
+    cursor:pointer;
+    perspective:1000px;
+    z-index:2;
+}
+
+.body{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#e91e63;
+    border-radius:15px;
+    z-index:1;
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#c2185b;
+    clip-path:polygon(0 0,100% 0,50% 60%);
+    z-index:2;
+    transform-origin:top;
+    transition:0.6s ease;
+}
+
+/* 💌 SURAT */
+.letter{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, 50%);
+    
+    width:90%;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:10px;
+
+    opacity:0;
+    transition:0.5s ease;
+
+    z-index:5;
+}
+
+/* DARI */
+.from{
+    margin-top:10px;
+    text-align:right;
+    font-style:italic;
+    color:#555;
+}
+
+/* OPEN */
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+    transform:translate(-50%, -50%);
+    opacity:1;
+}
+</style>
+
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="body"></div>
+
+    <div class="letter">
+        🤍Selamat ulang tahun Ma🤍<br><br>
+
+        selamat ulang tahun ma semoga mama panjang umur sehat selalu dan di berikan umur yang panjang,banyak yang gak bisa aku bilangin ke mama karena mama selalu sibuk ,tapi usaha yang mama kasih itu berarti karena selalu bantu aku untuk belajar dan membantu aku untuk menjalani masa depan dengan bahagia itu sangat berarti buat aku,mama selalu kasih tau untuk mandiri meskipun aku belum bisa sepenuhnya bisa mandiri,mama selalu kasih semangat ke aku,aku selalu berusaha untuk buat mama bangga/seneng banget,semoga mama sehat selalu dengan di berikan umur yang panjang amin..
+
+        <br><br>
+        <div class="from">Dari Eky</div>
+    </div>
+</div>
+
+<script>
+window.onload = function () {
+
+    const envelope = document.getElementById("envelope");
+
+    if (envelope) {
+        envelope.addEventListener("click", function () {
+            envelope.classList.toggle("open");
+        });
+    }
+
+    // ⭐ BINTANG RANDOM
+    const starsContainer = document.querySelector(".stars");
+
+    for (let i = 0; i < 80; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+
+        star.style.left = Math.random() * 100 + "vw";
+
+        let size = Math.random() * 3 + 1;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+
+        star.style.animationDuration =
+            (Math.random() * 5 + 5) + "s, 2s";
+
+        starsContainer.appendChild(star);
+    }
+};
+</script>
+
+</body>
+</html>
